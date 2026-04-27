@@ -1,5 +1,6 @@
 package com.movie.booking.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
@@ -90,7 +91,7 @@ public class Movie {
      * All shows scheduled for this movie across all theatres.
      * Always LAZY — never accessed without an explicit JOIN FETCH.
      */
-    @OneToMany(mappedBy = "movie", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "movie", fetch = FetchType.EAGER)
     private List<Shows> shows;
 
     // ── Domain helpers ────────────────────────────────────────────────────────

@@ -34,6 +34,6 @@ public class ShowServiceImpl implements ShowService {
                         "Movie not found with id: " + movieId));
         List<Theatre> theatres = movieShowRepository.findTheatersByMovieSelected(movieId, city, targetDate);
 
-        return List.of();
+        return theatres;
     }
 }

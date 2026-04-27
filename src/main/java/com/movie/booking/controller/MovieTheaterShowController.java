@@ -1,5 +1,6 @@
 package com.movie.booking.controller;
 
+import com.movie.booking.mapper.TheatreDtoMapper;
 import com.movie.booking.model.dto.TheatreDto;
 import com.movie.booking.model.entity.Theatre;
 import com.movie.booking.model.response.BookingApiResponse;
@@ -25,6 +26,7 @@ import java.util.List;
 public class MovieTheaterShowController {
 
     private final ShowService showService;
+    private final TheatreDtoMapper theatreDtoMapper;
 
     /**
      * READ SCENARIO 1 — Browse theatres currently running the show (movie selected) in the town,
@@ -44,7 +46,7 @@ public class MovieTheaterShowController {
             and the list of applicable offer types.
             """
     )
-    public ResponseEntity<BookingApiResponse<List<Theatre>>> getTheatresWithShows(
+    public ResponseEntity<BookingApiResponse<List<TheatreDto>>> getTheatresWithShows(
             @Parameter(description = "Movie ID to browse", required = true)
             @RequestParam @Min(1) Long movieId,
 
@@ -55,7 +57,8 @@ public class MovieTheaterShowController {
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
     ) {
-        List<Theatre> result = showService.getTheatresByShowsSelected(movieId, city, date);
+        List<Theatre> theatreList = showService.getTheatresByShowsSelected(movieId, city, date);
+        List<TheatreDto> result = this.theatreDtoMapper.toDtoList(theatreList);
         String message = result.isEmpty()
                 ? "No shows found for the selected movie, city, and date."
                 : result.size() + " theatre(s) found with shows.";

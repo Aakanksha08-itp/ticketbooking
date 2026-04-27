@@ -1,5 +1,6 @@
 package com.movie.booking.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
@@ -21,6 +22,7 @@ import java.util.List;
 @Builder
 @ToString(exclude = "shows")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Theatre {
 
     @Id
@@ -61,8 +63,8 @@ public class Theatre {
      *
      * <p>For filterable amenities at scale, replace with a
      * {@code @ElementCollection} or a separate {@code TheatreAmenity} join table.
-     */
-    private String amenities;
+     *
+    private String amenities;*/
 
     // ── Status ────────────────────────────────────────────────────────────────
 
@@ -71,7 +73,6 @@ public class Theatre {
      * Set to {@code false} during onboarding, partner suspension, or closure.
      */
     @Column(name = "is_active", nullable = false)
-    @Builder.Default
     private Boolean isActive = false;
 
     // ── Associations ──────────────────────────────────────────────────────────
@@ -80,7 +81,7 @@ public class Theatre {
      * All shows scheduled at this theatre.
      * Always LAZY — loaded only via explicit JOIN FETCH in repository queries.
      */
-    @OneToMany(mappedBy = "theatre", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "theatre", fetch = FetchType.EAGER)
     private List<Shows> shows;
 
     // ── Domain helpers ────────────────────────────────────────────────────────

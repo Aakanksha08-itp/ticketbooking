@@ -25,11 +25,11 @@ public class Shows {
 
     // ── Associations (LAZY — loaded explicitly via JOIN FETCH in repo queries) ─
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "movie_id", nullable = false)
     private Movie movie;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "theatre_id", nullable = false)
     private Theatre theatre;
 
