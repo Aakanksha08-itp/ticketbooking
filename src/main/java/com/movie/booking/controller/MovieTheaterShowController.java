@@ -57,12 +57,11 @@ public class MovieTheaterShowController {
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
     ) {
-        List<Theatre> theatreList = showService.getTheatresByShowsSelected(movieId, city, date);
-        List<TheatreDto> result = this.theatreDtoMapper.toDtoList(theatreList);
-        String message = result.isEmpty()
+        List<TheatreDto> theatreList = showService.getTheatresByShowsSelected(movieId, city, date);
+        String message = theatreList.isEmpty()
                 ? "No shows found for the selected movie, city, and date."
-                : result.size() + " theatre(s) found with shows.";
-        return ResponseEntity.ok(BookingApiResponse.ok(result, message));
+                : theatreList.size() + " theatre(s) found with shows.";
+        return ResponseEntity.ok(BookingApiResponse.ok(theatreList, message));
     }
 
     /**

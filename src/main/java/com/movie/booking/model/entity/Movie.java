@@ -75,9 +75,6 @@ public class Movie {
     @Column(name = "release_date")
     private LocalDate releaseDate;
 
-    /** URL to the movie poster image served via CDN. */
-    private String posterUrl;
-
     /**
      * Aggregate audience rating on a 0.0–10.0 scale.
      * Updated asynchronously by the ratings service.
@@ -91,7 +88,7 @@ public class Movie {
      * All shows scheduled for this movie across all theatres.
      * Always LAZY — never accessed without an explicit JOIN FETCH.
      */
-    @OneToMany(mappedBy = "movie", fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "movie", fetch = FetchType.LAZY)
     private List<Shows> shows;
 
     // ── Domain helpers ────────────────────────────────────────────────────────

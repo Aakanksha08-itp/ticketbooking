@@ -11,5 +11,5 @@ import java.util.List;
 @Service
 public interface ShowService {
 
-    List<Theatre> getTheatresByShowsSelected(long movieId, String city, LocalDate showDate);
+    List<TheatreDto> getTheatresByShowsSelected(long movieId, String city, LocalDate showDate);
 }
