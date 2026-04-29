@@ -17,7 +17,7 @@
     <description>Rajhans Ticket Booking Read Scenario APIs</description>
     <properties>
         <java.version>17</java.version>
-        <springdoc.version>2.4.0</springdoc.version>
+        <springdoc.version>2.5.0</springdoc.version>
     </properties>
 
     <dependencies>

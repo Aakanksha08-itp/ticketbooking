@@ -1,32 +1,30 @@
 package com.movie.booking.controller;
 
-import com.movie.booking.mapper.TheatreDtoMapper;
+import com.movie.booking.model.dto.BookingRequestDto;
+import com.movie.booking.model.dto.BookingResponseDto;
 import com.movie.booking.model.dto.TheatreDto;
-import com.movie.booking.model.entity.Theatre;
+import com.movie.booking.model.entity.BookingStatus;
 import com.movie.booking.model.response.BookingApiResponse;
+import com.movie.booking.service.BookingService;
 import com.movie.booking.service.ShowService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/shows")
+@RequestMapping("/api/v1/movies")
 @RequiredArgsConstructor
 public class MovieTheaterShowController {
 
     private final ShowService showService;
-    private final TheatreDtoMapper theatreDtoMapper;
+
+    private final BookingService bookingService;
 
     /**
      * READ SCENARIO 1 — Browse theatres currently running the show (movie selected) in the town,
@@ -35,7 +33,7 @@ public class MovieTheaterShowController {
      * GET /api/v1/shows?movieId=1&city=Mumbai&date=2025-08-10
      */
 
-    @GetMapping
+    @GetMapping("/{movieId}/shows")
     @Operation(
             summary = "Browse theatres running a movie in a city",
             description = """
@@ -46,9 +44,9 @@ public class MovieTheaterShowController {
             and the list of applicable offer types.
             """
     )
-    public ResponseEntity<BookingApiResponse<List<TheatreDto>>> getTheatresWithShows(
+    public ResponseEntity<BookingApiResponse<List<TheatreDto>>> getMovieShowsByTheatre(
             @Parameter(description = "Movie ID to browse", required = true)
-            @RequestParam @Min(1) Long movieId,
+            @PathVariable Long movieId,
 
             @Parameter(description = "City to search theatres in", required = true)
             @RequestParam String city,
@@ -103,5 +101,16 @@ public class MovieTheaterShowController {
         return ResponseEntity.ok(ApiResponse.ok(shows,
                 shows.size() + " show(s) found for theatre on " + (date != null ? date : "today")));
     }*/
+
+    @PostMapping("/bookTickets")
+    public ResponseEntity<BookingApiResponse<BookingResponseDto>> bookTickets(
+            @RequestBody BookingRequestDto bookingRequestDto){
+
+        BookingResponseDto bookingResponse = bookingService.bookTickets(bookingRequestDto);
+        String message = bookingResponse.getStatus().equals(BookingStatus.CONFIRMED)?
+                "Ticket booked successfully":"Ticket booking failed";
+        return ResponseEntity.ok(BookingApiResponse.ok(bookingResponse,message));
+
+    }
 
 }

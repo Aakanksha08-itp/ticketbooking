@@ -30,3 +30,10 @@ CREATE TABLE public.shows (
 
 ALTER TABLE public.shows ADD CONSTRAINT shows_pkey PRIMARY KEY (id);
 
+create table "public"."seat" (
+   id BIGSERIAL PRIMARY KEY,
+   seat_number VARCHAR(10) NOT NULL,
+   seat_type VARCHAR(50) NOT NULL,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+   CONSTRAINT  un_seat_number UNIQUE (seat_number));
+
