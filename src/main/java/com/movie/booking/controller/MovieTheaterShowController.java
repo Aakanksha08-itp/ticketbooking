@@ -30,7 +30,7 @@ public class MovieTheaterShowController {
      * READ SCENARIO 1 — Browse theatres currently running the show (movie selected) in the town,
      * including show timing by a chosen date.
      *
-     * GET /api/v1/shows?movieId=1&city=Mumbai&date=2025-08-10
+     * GET /api/v1/{movieId}/shows?city=Noida&date=2026-04-26
      */
 
     @GetMapping("/{movieId}/shows")
@@ -63,45 +63,11 @@ public class MovieTheaterShowController {
     }
 
     /**
-     * Get full detail for a single show (seat map, pricing, all offers).
      *
-     * GET /api/v1/shows/{showId}
-     *//*
-    @GetMapping("/{showId}")
-    @Operation(
-            summary = "Get show detail by ID",
-            description = "Returns complete show detail including movie info, theatre, seat availability, " +
-                    "base price, effective price, and all applicable offers."
-    )
-    public ResponseEntity<ApiResponse<ShowDto>> getShowDetail(
-            @Parameter(description = "Show ID", required = true)
-            @PathVariable @Min(1) Long showId
-    ) {
-        return ResponseEntity.ok(ApiResponse.ok(showService.getShowDetail(showId)));
-    }
-
-    *//**
-     * Get all shows for a specific theatre on a date.
-     *
-     * GET /api/v1/shows/theatre/{theatreId}?date=2025-08-10
-     *//*
-    @GetMapping("/theatre/{theatreId}")
-    @Operation(
-            summary = "Get all shows for a theatre on a given date",
-            description = "Returns every non-cancelled show at the specified theatre for the given date, " +
-                    "ordered by start time."
-    )
-    public ResponseEntity<ApiResponse<List<ShowDto>>> getShowsByTheatre(
-            @PathVariable @Min(1) Long theatreId,
-
-            @RequestParam(required = false)
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
-    ) {
-        List<ShowDto> shows = showService.getShowsByTheatreAndDate(theatreId, date);
-        return ResponseEntity.ok(ApiResponse.ok(shows,
-                shows.size() + " show(s) found for theatre on " + (date != null ? date : "today")));
-    }*/
-
+     * Handle write scenario for booking a ticket
+     * @param bookingRequestDto
+     * @return
+     */
     @PostMapping("/bookTickets")
     public ResponseEntity<BookingApiResponse<BookingResponseDto>> bookTickets(
             @RequestBody BookingRequestDto bookingRequestDto){
